@@ -5,7 +5,8 @@ import userRoute from "./routes/userRoutes.js";
 import eventRoute from "./routes/eventRoutes.js";
 
 const corsOptions = {
-  origin: "http://localhost:5173"
+  origin: process.env.FRONTEND_URL || "http://localhost:5173",
+  credentials: true
 }
 
 const app = express();
@@ -28,6 +29,7 @@ app.get("/api/test", async (req, res) => {
 app.use("/api/auth", userRoute);
 app.use("/api/event", eventRoute);
 
-app.listen(8080, () => {
-  console.log("Server started on port 8080");
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => {
+  console.log(`Server started on port ${PORT}`);
 })

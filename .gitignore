@@ -1,6 +1,9 @@
+# Environment Files
 .env
 .env.local
 .env.*.local
+.env.production
+.env.production.local
 
 node_modules/
 
