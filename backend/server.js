@@ -33,6 +33,7 @@ app.use("/api/auth", userRoute);
 app.use("/api/event", eventRoute);
 
 const PORT = process.env.PORT || 8080;
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0" , () => {
   console.log(`Server started on port ${PORT}`);
-})
+  console.log(`Listening on 0.0.0.0: ${PORT}`);
+});
