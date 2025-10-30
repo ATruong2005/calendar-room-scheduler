@@ -60,12 +60,8 @@ export default function CalendarApp() {
 
   const handleSelect = async (eventData) => {
 
-    const startDateTime = new Date (`${selectTime}T${eventData.startTime}:00`);
-    const endDateTime = new Date (`${selectTime}T${eventData.endTime}:00`);
-
-    //Postgre handles time as UTC, convert to local time
-    const startTime = startDateTime.toISOString();
-    const endTime = endDateTime.toISOString();
+    const startTime = new Date (`${selectTime}T${eventData.startTime}:00`);
+    const endTime = new Date (`${selectTime}T${eventData.endTime}:00`);
     
     const color = colorMap[eventData.color] || "#38bdf8"
     console.log("Event Type: ", eventData.matchType);
@@ -159,7 +155,8 @@ export default function CalendarApp() {
   return (
     <div className="min-h-screen min-w-screen justify-content overflow-auto">
       <FullCalendar
-        height={"auto"} 
+        height={"auto"}
+        timeZone="local" 
         editable
         selectable
         events={event}

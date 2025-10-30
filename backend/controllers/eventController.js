@@ -20,7 +20,7 @@ const getAllEvent = async (req,res) => {
     const userId = req.userId;
 
     const query = "SELECT * FROM events ORDER BY start_time DESC"
-    const result = await pool.query(query, [userId]);
+    const result = await pool.query(query);
 
     res.status(201).json({ message: "Grabbed all events success", event: result.rows });
   } catch (error) {
