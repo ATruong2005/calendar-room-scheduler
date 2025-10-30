@@ -60,8 +60,11 @@ export default function CalendarApp() {
 
   const handleSelect = async (eventData) => {
 
-    const startTime = new Date (`${selectTime}T${eventData.startTime}:00`);
-    const endTime = new Date (`${selectTime}T${eventData.endTime}:00`);
+    const startDateTime = new Date (`${selectTime}T${eventData.startTime}:00`);
+    const endDateTime = new Date (`${selectTime}T${eventData.endTime}:00`);
+
+    const startTime = startDateTime.toISOString();
+    const endTime = endDateTime.toISOString();
     
     const color = colorMap[eventData.color] || "#38bdf8"
     console.log("Event Type: ", eventData.matchType);
