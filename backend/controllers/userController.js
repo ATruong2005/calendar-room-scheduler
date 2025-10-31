@@ -42,7 +42,7 @@ const loginUser = async (req,res) => {
     const validPassword = await bcrypt.compare(password, user.password_hash);
     if (validPassword) {
       const token = jwt.sign({ userId: user.user_id, username: user.username }, process.env.JWT_KEY, { expiresIn: "24h" });
-      res.status(200).json({ message: "Login Success", token: token });
+      res.status(200).json({ message: "Login Success", token: token, user: { userId: user.user_id, username: user.username } });
     } else {
       res.status(401).json({ error: "Invalid Password" })
     }

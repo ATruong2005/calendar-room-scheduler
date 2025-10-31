@@ -15,6 +15,8 @@ export default function Login() {
     try {
       const data = await loginUser({ username, password });
       if (data) {
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("userId", data.user.userId);
         navigate("/Calendar");
       } else {
         setError("Error Message");

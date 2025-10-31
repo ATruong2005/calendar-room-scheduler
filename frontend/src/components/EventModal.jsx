@@ -80,8 +80,8 @@ export default function EventModal({ open,onClose,onSave,editEvent,onDelete}) {
   }
 
   return(
-    <div data-dialog-backdrop="modal" data-dialog-backdrop-close="true" className="fixed inset-0 z-999 grid h-screen w-screen place-items-center bg-black/50 backdrop-blur-sm transition-opacity duration-300">
-      <div data-dialog="modal" className="relative m-4 p-4 w-2/5 min-w-[40%] max-w-[40%] rounded-lg bg-white shadow-sm">
+    <div data-dialog-backdrop="modal" onClick={handleCancel} data-dialog-backdrop-close="true" className="fixed inset-0 z-999 grid h-screen w-screen place-items-center bg-black/50 backdrop-blur-sm transition-opacity duration-300">
+      <div data-dialog="modal" onClick={(e) => e.stopPropagation()} className="relative m-4 p-4 w-2/5 min-w-[40%] max-w-[40%] rounded-lg bg-white shadow-sm">
       <div className="flex shrink-0 items-center pb-4 text-xl font-medium text-slate-800">
         <label htmlFor="default-input" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white px-2">Team:</label>
         <input type="text" id="default-input" value={teamName} onChange={(e) => setTeamName(e.target.value)} className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"></input>

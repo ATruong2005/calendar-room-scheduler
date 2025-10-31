@@ -36,7 +36,8 @@ export default function CalendarApp() {
         end: evt.end_time,
         color: evt.color,
         extendedProps: {
-          matchType: evt.match_type
+          matchType: evt.match_type,
+          userId: evt.user_id
         }
       }));
       setEvent(formattedEvent);
@@ -127,16 +128,24 @@ export default function CalendarApp() {
 
   const testEventClick = (info) => {
     console.log("Reclicked Event: " + info.event.title);
-    setSelectTime(info.event.startStr.split("T")[0]);
-    setEditEvent({
-      id: info.event.id,
-      title: info.event.title,
-      start: info.event.startStr,
-      end: info.event.endStr,
-      color: info.event.color,
-      extendedProps: info.event.extendedProps,
-    });
-    setOpen(true);
+
+    const currentUserId = parseInt(localStorage.getItem("userId"));
+    const eventUserId = info.event.extendedProps.userId;
+
+    if (currentUserId ===  eventUserId) {
+      setSelectTime(info.event.startStr.split("T")[0]);
+      setEditEvent({
+        id: info.event.id,
+        title: info.event.title,
+        start: info.event.startStr,
+        end: info.event.endStr,
+        color: info.event.color,
+        extendedProps: info.event.extendedProps,
+      });
+      setOpen(true);
+    } else {
+      alert("This event does not belong to you. You are not allowed to edit/delete it.");
+    }
   }
 
   const handleDelete = async () => {
