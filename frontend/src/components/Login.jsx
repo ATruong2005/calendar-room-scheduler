@@ -26,6 +26,10 @@ export default function Login() {
     }
   }
 
+  const handleGuestLogin = async () => {
+    navigate("/PublicCalendar");
+  }
+
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-sky-200">
@@ -46,7 +50,7 @@ export default function Login() {
             <label> Remember me? </label>
           </div>
           <div>
-            <a href="#" className="text-sky-400">Forgot Password?</a>
+            <a href="#" onClick={handleGuestLogin} className="text-sky-400">Guest View</a>
           </div>
         </div>
 

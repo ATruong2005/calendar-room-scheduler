@@ -10,6 +10,16 @@ export const getAllEvents = async () => {
   }
 };
 
+export const getAllEventsPublic = async () => {
+  try {
+    const response = await api.get("/api/event/public");
+    return response.data;
+  } catch (error) {
+    console.error("Error getting public events: ", error);
+    throw error;
+  }
+};
+
 export const createEvent = async (eventData) => {
   try {
     const response = await api.post("/api/event/create", eventData);

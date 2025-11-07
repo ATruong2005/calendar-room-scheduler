@@ -9,4 +9,7 @@ router.get("/get", verifyToken, getAllEvent);
 router.put("/update/:eventId", verifyToken ,updateEvent);
 router.delete("/delete/:eventId", verifyToken, deleteEvent);
 
+//If the user does not have an account and click "Guest Login"
+router.get("/public", getAllEvent);
+
 export default router;
